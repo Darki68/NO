@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #10141e;
+  color: #eef2f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --surface: #191f2c;
+  --surface-raised: #202838;
+  --border: #303a4d;
+  --muted: #a4afc1;
+  --accent: #9dc5ff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: #10141e; }
+a { color: var(--accent); }
+button, input, textarea { font: inherit; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px max(20px, calc((100% - 1100px) / 2)); border-bottom: 1px solid var(--border); background: #141a25; }
+.brand { color: #f5f7fb; font-weight: 750; text-decoration: none; letter-spacing: .01em; }
+.page { width: min(100% - 32px, 1100px); margin: 36px auto 72px; }
+.heading { margin: 0 0 24px; }
+.heading h1, .login-panel h1 { margin: 4px 0 8px; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.035em; }
+.eyebrow { color: var(--accent); font-size: .75rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.muted, .small { color: var(--muted); }
+.small { font-size: .875rem; }
+.panel, .login-panel { padding: clamp(18px, 3vw, 26px); margin: 18px 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.panel h2 { margin: 0 0 18px; font-size: 1.15rem; }
+.login-panel { max-width: 440px; margin: 8vh auto 0; }
+.stack-form { display: grid; gap: 10px; }
+label { margin-top: 5px; font-weight: 650; }
+input, textarea { width: 100%; padding: 12px 13px; color: #f5f7fb; background: #111722; border: 1px solid #3a465b; border-radius: 9px; }
+textarea { resize: vertical; line-height: 1.55; }
+input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid #78aaff; outline-offset: 2px; }
+.button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 10px 15px; border: 1px solid transparent; border-radius: 9px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.button-primary { color: #101827; background: #a9cbff; }
+.button-secondary { color: #eef2f8; background: #29364b; border-color: #44536d; }
+.button-quiet { color: #d7dfeb; background: transparent; border-color: var(--border); }
+.button-danger { color: #ffdede; background: #572a35; border-color: #84414f; }
+.button:hover { filter: brightness(1.12); }
+.messages { margin: 0 0 18px; }
+.notice { padding: 13px 15px; border-radius: 10px; background: var(--surface-raised); }
+.notice-success { border: 1px solid #3b765f; background: #172d28; }
+.notice-error { border: 1px solid #8a4854; background: #321f29; }
+.search-form, .actions, .password-row, .admin-heading, .card-title { display: flex; gap: 12px; align-items: center; }
+.search-form input { flex: 1; }
+.admin-heading { justify-content: space-between; }
+.admin-heading h1 { margin-bottom: 4px; }
+.student-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 16px; align-items: start; }
+.student-card { margin: 0; min-width: 0; }
+.student-card h2 { margin: 0; }
+.card-title { justify-content: space-between; flex-wrap: wrap; margin-bottom: 6px; }
+.badge, code { padding: 4px 8px; overflow-wrap: anywhere; border: 1px solid #3b4960; border-radius: 6px; color: #d7e5ff; background: #121a27; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.password-row { justify-content: space-between; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.delete-form { margin-top: 12px; }
+.student-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.preserve { line-height: 1.7; white-space: pre-wrap; }
+.credential-once p { margin: 9px 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 640px) {
+  .page { width: min(100% - 22px, 1100px); margin-top: 22px; }
+  .topbar { padding: 12px 14px; }
+  .admin-heading, .password-row { align-items: stretch; flex-direction: column; }
+  .admin-heading > .button, .search-form .button { width: 100%; }
+  .search-form { align-items: stretch; flex-direction: column; }
+  .student-grid { grid-template-columns: 1fr; gap: 0; }
+  .student-card { padding: 17px; }
+  .password-row .button { width: 100%; }
+  .actions .button, .delete-form .button { width: 100%; }
+}

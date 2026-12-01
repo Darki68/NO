@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Mon bilan · Conseil de classe{% endblock %}
+{% block content %}
+<section class="heading">
+  <p class="eyebrow">Espace élève</p>
+  <h1>Bonjour, {{ student["name"] }}</h1>
+  <p class="muted">Voici votre bilan personnel.</p>
+</section>
+<section class="student-grid">
+  <article class="panel">
+    <h2>Appréciation</h2>
+    <p class="preserve">{{ student["appreciation"] or "Aucune appréciation n’a été renseignée." }}</p>
+  </article>
+  <article class="panel">
+    <h2>Conseil</h2>
+    <p class="preserve">{{ student["advice"] or "Aucun conseil n’a été renseigné." }}</p>
+  </article>
+</section>
+{% endblock %}

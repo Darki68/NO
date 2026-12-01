@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Administration · Conseil de classe{% endblock %}
+{% block content %}
+<section class="heading admin-heading">
+  <div>
+    <p class="eyebrow">Administration</p>
+    <h1>Gestion des élèves</h1>
+    <p class="muted">{{ students|length }} résultat(s)</p>
+  </div>
+  <a class="button button-secondary" href="{{ url_for('export_credentials') }}">Télécharger les accès CSV</a>
+</section>
+
+{% if credentials %}
+<aside class="notice notice-success credential-once">
+  <strong>Accès générés pour {{ credentials.name }}</strong>
+  <p>Identifiant : <code>{{ credentials.username }}</code></p>
+  <p>Mot de passe : <code>{{ credentials.password }}</code></p>
+  <p class="small">Copiez ces informations maintenant ou téléchargez le CSV sécurisé.</p>
+</aside>
+{% endif %}
+
+<section class="panel">
+  <h2>Rechercher un élève</h2>
+  <form method="get" action="{{ url_for('admin_dashboard') }}" class="search-form">
+    <label class="sr-only" for="search">Nom de l’élève</label>
+    <input id="search" name="q" value="{{ query }}" placeholder="Saisir un nom">
+    <button class="button button-primary" type="submit">Rechercher</button>
+    {% if query %}<a class="button button-quiet" href="{{ url_for('admin_dashboard') }}">Effacer</a>{% endif %}
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Ajouter un élève</h2>
+  <form method="post" action="{{ url_for('add_student') }}" class="stack-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="new-name">Nom exact</label>
+    <input id="new-name" name="name" required>
+    <label for="new-appreciation">Appréciation</label>
+    <textarea id="new-appreciation" name="appreciation" rows="3"></textarea>
+    <label for="new-advice">Conseil</label>
+    <textarea id="new-advice" name="advice" rows="2"></textarea>
+    <button class="button button-primary" type="submit">Créer le compte</button>
+  </form>
+</section>
+
+<section class="student-list" aria-label="Liste des élèves">
+  {% for student in students %}
+  <article class="panel student-card">
+    <form method="post" action="{{ url_for('update_student', student_id=student['id']) }}" class="stack-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="card-title"><h2>{{ student["name"] }}</h2><span class="badge">{{ student["username"] }}</span></div>
+      <label for="name-{{ student['id'] }}">Nom</label>
+      <input id="name-{{ student['id'] }}" name="name" value="{{ student['name'] }}" required>
+      <label for="appreciation-{{ student['id'] }}">Appréciation</label>
+      <textarea id="appreciation-{{ student['id'] }}" name="appreciation" rows="4">{{ student["appreciation"] }}</textarea>
+      <label for="advice-{{ student['id'] }}">Conseil</label>
+      <textarea id="advice-{{ student['id'] }}" name="advice" rows="3">{{ student["advice"] }}</textarea>
+      <div class="actions">
+        <button class="button button-primary" type="submit">Enregistrer</button>
+      </div>
+    </form>
+    <div class="password-row">
+      <span>Mot de passe : <code>{{ decrypt_password(student["password_encrypted"]) }}</code></span>
+      <form method="post" action="{{ url_for('reset_student_password', student_id=student['id']) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button button-secondary" type="submit">Réinitialiser</button>
+      </form>
+    </div>
+    <form method="post" action="{{ url_for('delete_student', student_id=student['id']) }}" class="delete-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button button-danger" type="submit">Supprimer le compte</button>
+    </form>
+  </article>
+  {% else %}
+  <p class="panel muted">Aucun élève trouvé.</p>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Changer le mot de passe administrateur</h2>
+  <form method="post" action="{{ url_for('change_admin_password') }}" class="stack-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="old-password">Mot de passe actuel</label>
+    <input id="old-password" name="old_password" type="password" autocomplete="current-password" required>
+    <label for="new-password">Nouveau mot de passe (12 caractères minimum)</label>
+    <input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="12" required>
+    <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+    <input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="12" required>
+    <button class="button button-secondary" type="submit">Modifier le mot de passe</button>
+  </form>
+</section>
+{% endblock %}

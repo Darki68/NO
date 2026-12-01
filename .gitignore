@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+instance/
+private/
+.venv/
+venv/
+.env
+data/students.json
+*.sqlite3

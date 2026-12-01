@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Connexion · Conseil de classe{% endblock %}
+{% block content %}
+<section class="login-panel">
+  <p class="eyebrow">Espace sécurisé</p>
+  <h1>Connexion</h1>
+  <p class="muted">Connectez-vous avec les accès qui vous ont été remis.</p>
+  <form method="post" class="stack-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="username">Identifiant</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Mot de passe</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="button button-primary" type="submit">Se connecter</button>
+  </form>
+</section>
+{% endblock %}
